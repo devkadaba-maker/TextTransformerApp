@@ -1,0 +1,135 @@
+.output-container {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transformation-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.transformation-icon {
+  font-size: 1.25rem;
+}
+
+.transformation-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  text-transform: capitalize;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.copy-btn:hover:not(.copied) {
+  background: var(--secondary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.copy-btn.copied {
+  background: var(--success-color);
+  border-color: var(--success-color);
+  color: white;
+}
+
+.copy-icon {
+  font-size: 1rem;
+}
+
+.output-text {
+  padding: var(--spacing-lg);
+  max-height: 400px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.output-line {
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-primary);
+}
+
+.output-line:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom scrollbar */
+.output-text::-webkit-scrollbar {
+  width: 8px;
+}
+
+.output-text::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.output-text::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-sm);
+}
+
+.output-text::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .output-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+  }
+  
+  .copy-btn {
+    align-self: flex-end;
+  }
+  
+  .output-text {
+    padding: var(--spacing-md);
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .output-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .output-text {
+    padding: var(--spacing-sm);
+    max-height: 250px;
+  }
+  
+  .transformation-name {
+    font-size: 0.75rem;
+  }
+  
+  .copy-btn {
+    font-size: 0.75rem;
+    padding: var(--spacing-xs);
+  }
+}
